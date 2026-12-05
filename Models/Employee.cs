@@ -1,7 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace EmployeeManagerApp.Models
-{ 
+{
     public class Employee
     {
         public int Id { get; set; }
@@ -15,5 +16,15 @@ namespace EmployeeManagerApp.Models
 
         [Range(1, 1000000)]
         public decimal Salary { get; set; }
+
+        public decimal CalculateAnnualBonus()
+        {
+            if (Salary < 0)
+            {
+                throw new ArgumentException("Salary cannot be negative.");
+            }
+            // Bonus is 10% of the salary
+            return Salary * 0.10m;
+        }
     }
 }
